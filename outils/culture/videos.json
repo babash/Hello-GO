@@ -1348,7 +1348,7 @@
       "nom": "Wandida, EPFL",
       "plateforme": "YouTube",
       "url": "https://www.youtube.com/@Wandida",
-      "phrase": "De courts cours d'informatique et de maths d'une école d'ingénieur·e·s, pour aller plus loin (par exemple « L'entropie en théorie de l'information | Olivier Levêque », nAA7UyiCIOE, vérifiée).",
+      "phrase": "De courts cours d'informatique et de maths de l'EPFL, une école d'ingénieur·e·s suisse, pour aller plus loin (par exemple « L'entropie en théorie de l'information », par Olivier Levêque).",
       "nouvelle": true
     },
     {
@@ -1390,7 +1390,7 @@
       "nom": "Interstices",
       "plateforme": "site web",
       "url": "https://interstices.info/",
-      "phrase": "La revue en ligne pilotée par Inria pour comprendre la recherche en informatique : articles, animations, quiz (page ouverte ce jour).",
+      "phrase": "La revue en ligne pilotée par Inria pour comprendre la recherche en informatique : articles, animations, quiz.",
       "nouvelle": true
     }
   ]

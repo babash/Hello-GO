@@ -13,9 +13,12 @@ const { VERSIONS, DOSSIERS } = require('./dossiers-types.js');
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const copie = (x) => JSON.parse(JSON.stringify(x));
 
-// Le dossierValide de chaque version publiée, tiré de l'historique Git.
+// Le dossierValide de chaque version publiée, tiré de l'historique Git, dans un dossier temporaire par version,
+// effacé à la fin du test (même s'il échoue).
+const TEMPORAIRES = [];
+process.on('exit', () => TEMPORAIRES.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
 const anciens = VERSIONS.map((ver) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hello-go-' + ver.v + '-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hello-go-' + ver.v + '-')); TEMPORAIRES.push(dir);
   fs.mkdirSync(path.join(dir, 'js'));
   const lire = (f) => { try { return execFileSync('git', ['-C', RACINE, 'show', ver.commit + ':' + f], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (x) { return null; } };
   ['js/donnees.js', 'js/decouvertes.js'].forEach((f) => { const t = lire(f); if (t !== null) fs.writeFileSync(path.join(dir, f), t); });

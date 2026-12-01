@@ -9,7 +9,7 @@
   // worker et les caches de Hello GO effacés, puis la page rechargée à une adresse neuve), puis on explique, avec les détails
   // techniques à recopier. Le dossier de l'élève (localStorage) n'est jamais touché. Le même message est écrit dans
   // index.html (HG_PANNE), pour le cas où ce fichier-ci ne peut pas s'exécuter : les deux textes vont ensemble.
-  const VERSION_APP = '1.7.1'; // la même que HG_VERSION (index.html), sw.js et les ?v= de index.html (tests/versions.test.js)
+  const VERSION_APP = '1.7.2'; // la même que HG_VERSION (index.html), sw.js et les ?v= de index.html (tests/versions.test.js)
   window.HG_VERSION_APP = VERSION_APP;
   const MODULES = [['HGDonnees', 'js/donnees.js'], ['HGDecouvertes', 'js/decouvertes.js'], ['HGCulture', 'js/culture.js'], ['HGAnalyse', 'js/coach.js'],
     ['HGRetours', 'js/retours.js'], ['HGExport', 'js/export.js'], ['HGEnLigne', 'js/en-ligne.js'], ['HGProf', 'js/prof.js']];
@@ -532,7 +532,7 @@
       <p class="question-carte">${e(c.q)}</p>
       <div class="deux grands"><button data-a="reagir" data-n="${c.num}" data-v="-1">${picto('non')}Pas pour moi</button><button class="principal" data-a="reagir" data-n="${c.num}" data-v="1">${picto('oui')}Ça m’intrigue</button></div>
       <p class="note">Au clavier : flèche gauche pour « Pas pour moi », flèche droite pour « Ça m’intrigue ». Sur téléphone, tu peux aussi glisser la carte.
-        <a href="https://babash.github.io/TimelineNSI/" target="_blank" rel="noopener">Voir toutes les cartes sur la Timeline</a></p>
+        <a href="https://babash.github.io/timeline-nsi/" target="_blank" rel="noopener">Voir toutes les cartes sur la Timeline</a></p>
       <span class="tampon tampon-oui" aria-hidden="true">Ça m’intrigue</span><span class="tampon tampon-non" aria-hidden="true">Pas pour moi</span>
     </section></div>` : `<section class="carte action bilan"><p class="sur-titre">${picto('oui')} ${c ? 'Bilan de tes 10 cartes' : 'Toutes les cartes'}</p><p class="gros">${c ? 'Tu as vu ' + n + ' cartes sur ' + total + '. Regarde ce qui ressort, ou continue.' : 'Tu as vu toutes les cartes.'}</p>
       ${aimees.length ? `<p class="compteur"><b>${aimees.length}</b> ${aimees.length > 1 ? 'cartes t’intriguent' : 'carte t’intrigue'}</p>` : ''}
@@ -1141,13 +1141,16 @@
   // correspond suit le défilement au doigt.
   // Un clic ou le focus dans une diapo en fait la diapo courante tout de suite (le rendu qui suit la garde à l'écran).
   ['pointerdown', 'focusin'].forEach((t) => document.addEventListener(t, (ev) => { const x = ev.target.closest && ev.target.closest('.dose-diapo'); if (x) doseActive = +x.dataset.i; }, true));
+  // Le minuteur du défilement est partagé : chaque appel annule celui de l'appel précédent (sinon, un clic sur un bouton
+  // dans les 90 ms qui suivent un défilement serait défait par la diapo calculée avant le clic).
+  let minutDose = null;
   function montrerDose(anime) {
+    clearTimeout(minutDose); minutDose = null;
     const piste = $('.dose-piste'); if (!piste) return;
     const l = [...piste.children], marque = (i) => document.querySelectorAll('[data-a=dose]').forEach((b) => { if (+b.dataset.i === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     const x = l[doseActive] || l[0]; if (!x) return;
     piste.scrollTo({ left: x.offsetLeft - l[0].offsetLeft, behavior: anime && !bougeReduit() ? 'smooth' : 'auto' }); marque(doseActive);
-    let minut = null;
-    piste.onscroll = () => { clearTimeout(minut); minut = setTimeout(() => {
+    piste.onscroll = () => { clearTimeout(minutDose); minutDose = setTimeout(() => {
       // La diapo courante reste courante tant qu'elle se voit en entier (sur ordinateur, deux diapos se voient à la fois).
       const a = piste.getBoundingClientRect(), c = l[doseActive] && l[doseActive].getBoundingClientRect();
       if (c && c.left >= a.left - 2 && c.right <= a.right + 2) return marque(doseActive);

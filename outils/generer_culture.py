@@ -53,8 +53,9 @@ relire(REL['conseils'], C['conseils'], 'conseil')
 ID = re.compile(r'^[a-z0-9-]{1,40}$')
 HTTPS = re.compile(r'^https://[^\s<>"\\]+$')
 
-# Les vidéos d'entrée (sans réponse au questionnaire) : depuis la version 1.7.1, tout le catalogue, tiré au hasard chaque
-# jour par js/coach.js (ordreDuJour) ; il n'y a plus de liste fixe.
+# Les vidéos d'entrée (tant que l'élève n'a dit aucun goût, ni dans « Mes goûts », ni par une carte « Ça m'intrigue ») :
+# depuis la version 1.7.1, tout le catalogue, tiré au hasard chaque jour par js/coach.js (ordreDuJour) ; il n'y a plus
+# de liste fixe.
 # Les conseils sur l'introduction et la conclusion, reliés aux fiches de méthode et au quiz de la méthode du plan.
 LIENS = {'premiere-phrase': ['plan'], 'debut-et-fin': ['plan'], 'derniere-phrase': ['plan'], 'un-temps-fort': ['plan'],
          'reponds-a-la-question': ['plan'], 'trois-axes': ['plan'], 'plan-pas-texte': ['point'], 'arguments-sources': ['source', 'arguments'],
