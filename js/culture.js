@@ -1,12 +1,12 @@
 // Hello GO : la culture (vidéos conseillées, chaînes à découvrir, « Info ou infox ? », conseils fondés sur des résultats
 // observés). Fichier fabriqué par outils/generer_culture.py à partir de outils/culture/*.json : ne pas le modifier à la main.
-// Vérifié le 2026-11-17 (oEmbed de YouTube pour les vidéos, pages ouvertes pour les faits et les conseils).
+// Vidéos vérifiées le 2026-12-01 (oEmbed de YouTube) ; faits et conseils : pages ouvertes le 2026-11-17.
 // Relu le 2026-11-18 (outils/culture/relecture-gardien.json) : 3 affirmations retirées de la banque, 49 textes reformulés.
 // Textes CC BY-SA 4.0, Babash - NSI Tani Malandi, écrits avec l’aide de l’IA ; les titres des vidéos et des sources sont ceux de leurs auteur·e·s.
 (function (racine) {
   const api = {
  "VERIFIE": {
-  "videos": "2026-11-17",
+  "videos": "2026-12-01",
   "infox": "2026-11-17",
   "conseils": "2026-11-17"
  },
@@ -638,6 +638,96 @@
    "question": "Faut-il pouvoir expliquer les décisions d'une IA ?"
   },
   {
+   "id": "ordi-minecraft",
+   "origine": "enseignant",
+   "titre": "vas-y, viens, on recrée un ordi dans Minecraft",
+   "chaine": "V2F",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=8iLduIDZVE4",
+   "langue": "fr",
+   "accroche": "Construire un ordinateur dans un jeu vidéo : de quoi une machine qui calcule a-t-elle besoin ?",
+   "interets": [
+    "jeux",
+    "sciences"
+   ],
+   "notions": [
+    "materiel"
+   ],
+   "question": "Peut-on comprendre le fonctionnement d'un ordinateur en le reconstruisant pièce par pièce ?"
+  },
+  {
+   "id": "internet-de-zero",
+   "origine": "enseignant",
+   "titre": "vas-y, viens, on recrée TOUT internet... de zéro",
+   "chaine": "V2F",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=HRa31C7zfzk",
+   "langue": "fr",
+   "accroche": "Et s'il fallait reconstruire Internet en partant de rien : par quoi commencerait-on ?",
+   "interets": [
+    "sciences",
+    "societe"
+   ],
+   "notions": [
+    "web"
+   ],
+   "question": "Comment des machines du monde entier arrivent-elles à communiquer par Internet ?"
+  },
+  {
+   "id": "windows-de-zero",
+   "origine": "enseignant",
+   "titre": "vas-y, viens, on recode Windows de zéro",
+   "chaine": "V2F",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=ELTwwTsR5w8",
+   "langue": "fr",
+   "accroche": "Le système d'exploitation, on l'utilise sans le voir : et si on le réécrivait à partir de rien ?",
+   "interets": [
+    "sciences"
+   ],
+   "notions": [
+    "prog",
+    "materiel"
+   ],
+   "question": "Quel est le rôle d'un système d'exploitation entre nous et la machine ?"
+  },
+  {
+   "id": "informatique-quantique",
+   "origine": "enseignant",
+   "titre": "L'informatique quantique, c'est simple, en fait.",
+   "chaine": "V2F",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=wfXs7QXy4IU",
+   "langue": "fr",
+   "accroche": "L'informatique quantique a la réputation d'être incompréhensible : cette vidéo affirme que c'est simple.",
+   "interets": [
+    "sciences"
+   ],
+   "notions": [
+    "materiel"
+   ],
+   "question": "En quoi un ordinateur quantique est-il différent de nos ordinateurs ?"
+  },
+  {
+   "id": "recherches-google",
+   "origine": "enseignant",
+   "titre": "Comment les recherches Google sont si rapides ?",
+   "chaine": "V2F",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=_pOCxBYlPhE",
+   "langue": "fr",
+   "accroche": "Tu tapes quelques mots, et les résultats s'affichent presque aussitôt : comment est-ce possible ?",
+   "interets": [
+    "sciences",
+    "societe"
+   ],
+   "notions": [
+    "web",
+    "donnees"
+   ],
+   "question": "Comment un moteur de recherche fait-il pour répondre si vite ?"
+  },
+  {
    "id": "parcoursup-mariage-stable",
    "origine": "proposee",
    "titre": "PARCOURSUP 👩🏽‍🎓🏫 et les algorithmes de mariage stable ❤️",
@@ -919,6 +1009,13 @@
    "url": "https://www.youtube.com/@muzicologik1227",
    "phrase": "La musique expliquée, y compris ses outils numériques.",
    "nouvelle": true
+  },
+  {
+   "nom": "V2F",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/@V2F",
+   "phrase": "De l'informatique en français : on y recrée un ordinateur dans Minecraft, Internet ou Windows « de zéro ».",
+   "nouvelle": false
   },
   {
    "nom": "Interstices",

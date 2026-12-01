@@ -7,7 +7,8 @@ accroche toujours vraie, un conseil qui n'exagère pas la portée d'une étude),
 Usage : python3 -I outils/generer_culture.py [dossier des trois fichiers]   (par défaut : outils/culture)
 
 Méthode de vérification (voir la note « La culture » du README) : chaque vidéo a été contrôlée le 17/11/2026 par l'oEmbed de
-YouTube (titre et chaîne) ; chaque affirmation et chaque conseil reposent sur une page ouverte ce jour-là. Ce script ne
+YouTube (titre et chaîne), et de nouveau le 01/12/2026, à l'ajout de la chaîne V2F (T230 ; date dans « genere_le » de
+videos.json) ; chaque affirmation et chaque conseil reposent sur une page ouverte le 17/11/2026. Ce script ne
 change aucun lien, ni aucun texte en dehors de la relecture : il choisit les champs affichés, applique la relecture (il
 refuse une reformulation dont le texte d'origine a changé) et les décisions de l'enseignant (17/11, 10:48) :
 - une vidéo au statut « non_verifie » n'est pas reprise (Le Dessous des cartes ; Scilabus n'est pas dans la liste) ;
@@ -122,7 +123,8 @@ relu = ('// Relu le ' + REL['le'] + ' (outils/culture/relecture-gardien.json) : 
         % (len(RETIREES), len(REL['infox']) + len(REL['conseils']))) if REL.get('le') else ''
 js = ('// Hello GO : la culture (vidéos conseillées, chaînes à découvrir, « Info ou infox ? », conseils fondés sur des résultats\n'
       '// observés). Fichier fabriqué par outils/generer_culture.py à partir de outils/culture/*.json : ne pas le modifier à la main.\n'
-      '// Vérifié le ' + V['genere_le'] + ' (oEmbed de YouTube pour les vidéos, pages ouvertes pour les faits et les conseils).\n' + relu +
+      '// Vidéos vérifiées le ' + V['genere_le'] + ' (oEmbed de YouTube) ; faits et conseils : pages ouvertes le ' + X['genere_le']
+      + (' et le ' + C['genere_le'] if C['genere_le'] != X['genere_le'] else '') + '.\n' + relu +
       '// Textes CC BY-SA 4.0, Babash - NSI Tani Malandi, écrits avec l’aide de l’IA ; les titres des vidéos et des sources sont ceux de leurs auteur·e·s.\n'
       '(function (racine) {\n  const api = ' + json.dumps(api, ensure_ascii=False, indent=1) + ';\n'
       '  racine.HGCulture = api;\n  if (typeof module !== \'undefined\') module.exports = api;\n})(typeof window !== \'undefined\' ? window : globalThis);\n')
