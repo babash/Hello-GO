@@ -157,9 +157,22 @@ def essais(nav, Appareil, ok, base, prof, URL, CODE_PROF_A, classe_A, erreurs):
     ok('retours de l’IA envoyés, marqués ia, relus', sum(1 for x in r['retours']['items'] if x.get('ia')) == 6 and '(relu)' in tout and 'Bon début' not in tout)
     ok('conflit de version des retours : rien de perdu', 'Écrit dans un autre onglet' in tout)
     # --- corriger un texte de l'élève ---
+    # La page de l'élève relit ses retours toutes les 20 s, applique ceux qu'elle reçoit (validation, mot à définir…) et
+    # enregistre alors son dossier : si cela tombe entre l'ouverture du dossier ici et la correction, la base refuse la
+    # correction (conflit de version) et la page le dit, avec le dossier à jour ; l'enseignant·e refait la correction, comme
+    # le message l'y invite. Gardien (T236) : c'était la cause de l'échec intermittent de cet essai, une course de l'essai
+    # et non un défaut de la page (relevé des requêtes, sur main comme sur la branche de la 1.7.1).
     p.goto(URL + '#/prof/eleve/%s' % eleve['id']); p.wait_for_selector('.question-prof')
-    p.locator('.pt [data-pa=corriger]').first.click(); p.fill('#dialogue [name=c0]', 'Un centre de données consomme autant qu’une ville moyenne'); p.click('#dialogue button[value=ok]')
-    attendre('Correction enregistrée.', '#toasts')
+    conflits = []
+    for _ in range(3):
+        p.evaluate("document.querySelector('#toasts').innerHTML = ''")
+        p.locator('.pt [data-pa=corriger]').first.click(); p.fill('#dialogue [name=c0]', 'Un centre de données consomme autant qu’une ville moyenne'); p.click('#dialogue button[value=ok]')
+        p.wait_for_function(r"() => /Correction enregistrée\.|vient de modifier son dossier|correction n’a pas pu/.test((document.querySelector('#toasts') || {}).textContent || '')", timeout=10000)
+        if 'Correction enregistrée.' in p.inner_text('#toasts'): break
+        conflits.append(p.inner_text('#toasts'))
+    print('       (correction : %d conflit(s) annoncé(s) avant l’enregistrement)' % len(conflits))
+    ok('correction enregistrée, refaite après un conflit annoncé avec le dossier à jour s’il y en a eu un',
+       'Correction enregistrée.' in p.inner_text('#toasts') and all('L’élève vient de modifier son dossier : le voici à jour. Refaites la correction si elle est encore utile.' in t for t in conflits), conflits)
     S.p.goto(URL + '#/question/' + r['dossier']['questions'][0]['id']); S.visible()
     S.p.wait_for_function("document.querySelector('.texte-pt') && document.querySelector('.texte-pt').value.includes('ville moyenne')", timeout=15000)
     ok('correction : l’élève la reçoit, sans annonce', 'corrig' not in S.p.inner_text('#toasts').lower())
