@@ -289,14 +289,31 @@
       return (a.vue - b.vue) || (b.score - a.score) || ((a.video.origine === 'enseignant' ? 0 : 1) - (b.video.origine === 'enseignant' ? 0 : 1)) || (a.rang - b.rang);
     });
   }
+  // Un nombre tiré d'un texte (FNV-1a, 32 bits, puis le brassage final de MurmurHash3, pour que la fin du texte, le jour,
+  // change tous les bits) : le même texte donne toujours le même nombre.
+  function empreinte(t) {
+    let x = 2166136261; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 16777619); }
+    x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return x >>> 0;
+  }
+  // Les vidéos d'entrée (version 1.7.1, demande de l'enseignant du 1/12/2026 : « toutes les vidéos en random ») : tout le
+  // catalogue, sauf les vidéos vues et « Pas pour moi », dans un ordre tiré au hasard pour la journée et pour l'élève.
+  // Rien n'est gardé : l'ordre se recalcule à partir du jour, du prénom et du premier jour de visite (déjà dans le
+  // dossier), donc il est le même toute la journée, sur chaque appareil de l'élève, et change le lendemain.
+  function ordreDuJour(d, liste, jour) {
+    const v = Object.keys(d.visites && typeof d.visites === 'object' ? d.visites : {}).filter(function (x) { return DATE.test(x); }).sort()[0] || '';
+    const graine = '|' + ((d.profil || {}).prenom || '') + '|' + v + '|' + (jour || jourLocal(new Date()));
+    return liste.map(function (x) { return { x: x, k: empreinte(x.video.id + graine) }; }).sort(function (a, b) { return a.k - b.k || (a.x.rang - b.x.rang); })
+      .map(function (z) { return z.x; });
+  }
   // n vidéos variées (jamais deux fois la même chaîne ni le même thème si possible), en commençant au rang « depart » parmi
-  // celles qui ne sont pas encore vues (« Une autre »). Sans réponse ni carte aimée : les vidéos d'entrée, variées.
-  function videosPour(d, n, depart) {
+  // celles qui ne sont pas encore vues (« Une autre »). Sans réponse ni carte aimée : les vidéos d'entrée (ordreDuJour).
+  // jour : AAAA-MM-JJ (les essais le donnent ; sinon, aujourd'hui sur l'appareil).
+  function videosPour(d, n, depart, jour) {
     n = n || 3; depart = depart || 0;
     const tout = classerVideos(d), G = gouteur(d);
     let l;
     if (G.vide) {
-      const e = CU.ENTREE.map(function (k) { return tout.find(function (x) { return x.video.id === k; }); }).filter(function (x) { return x && !x.vue; });
+      const e = ordreDuJour(d, tout.filter(function (x) { return !x.vue; }), jour);
       const reste = tout.filter(function (x) { return e.indexOf(x) < 0; }), k = e.length ? depart % e.length : 0;
       l = e.slice(k).concat(e.slice(0, k), reste).map(function (x) { return Object.assign({}, x, { pourquoi: e.indexOf(x) >= 0 ? 'Pour commencer. Dis ce que tu aimes dans « Mes goûts » : les vidéos te ressembleront.' : '' }); });
     } else {
@@ -648,7 +665,7 @@
 
   const api = { choixDe, profil, gouts, prochaineCarte, surprises, CARTES, coach, coachMot, motComplet, coachSources, suggestions, questionsProbables, phase, prochaineAction, HAUTS_FAITS, majHautsFaits,
     tousLesPoints, ressemblance, contient, aChiffre, reference, dossierValide, SEC_PAR_POINT, quizEssaye, quizSansFaute,
-    surSalve, suiviQuiz, tirerSalve, noterSalve, CULTURE: CU, cultureDe, laVideo, lInfox, classerVideos, videosPour, vuesVideos, sujetDe, tirerInfox, noterInfox, noterSalveInfox,
+    surSalve, suiviQuiz, tirerSalve, noterSalve, CULTURE: CU, cultureDe, laVideo, lInfox, classerVideos, videosPour, ordreDuJour, vuesVideos, sujetDe, tirerInfox, noterInfox, noterSalveInfox,
     garderAccroche, accrochesPour, infoxDuJour, chiffresCulture, conseilsDuJour, SALVE_INFOX, jourLocal, ecartJours, noterVisite, statsVisites, moisFrise, absence, ABSENCE_MAX, VISITES_MAX, hautsFaitsDates };
   racine.HGAnalyse = api;
   if (typeof module !== 'undefined') module.exports = api;

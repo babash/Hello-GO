@@ -53,8 +53,8 @@ relire(REL['conseils'], C['conseils'], 'conseil')
 ID = re.compile(r'^[a-z0-9-]{1,40}$')
 HTTPS = re.compile(r'^https://[^\s<>"\\]+$')
 
-# Les vidéos d'entrée (sans réponse au questionnaire) : variées, chaînes et thèmes différents, toutes de la liste de l'enseignant.
-ENTREE = ['histoire-info-condense', 'craquer-wordle', 'chatgpt-baratin', 'fake-news-coupables', 'youtube-money', 'terres-rares']
+# Les vidéos d'entrée (sans réponse au questionnaire) : depuis la version 1.7.1, tout le catalogue, tiré au hasard chaque
+# jour par js/coach.js (ordreDuJour) ; il n'y a plus de liste fixe.
 # Les conseils sur l'introduction et la conclusion, reliés aux fiches de méthode et au quiz de la méthode du plan.
 LIENS = {'premiere-phrase': ['plan'], 'debut-et-fin': ['plan'], 'derniere-phrase': ['plan'], 'un-temps-fort': ['plan'],
          'reponds-a-la-question': ['plan'], 'trois-axes': ['plan'], 'plan-pas-texte': ['point'], 'arguments-sources': ['source', 'arguments'],
@@ -75,7 +75,6 @@ for v in V['videos']:
                    'langue': v['langue'], 'accroche': v['accroche'], 'interets': v['interets'], 'notions': v['notions'], 'question': v['question']})
 ids = [v['id'] for v in videos]
 verifier(len(ids) == len(set(ids)), 'vidéos : identifiants en double')
-verifier(all(e in ids for e in ENTREE), 'vidéos d’entrée inconnues')
 
 chaines = []
 for c in V['chaines']:
@@ -117,7 +116,7 @@ for k in LIENS:
 
 if problemes:
     print('\n'.join(problemes)); sys.exit(1)
-api = {'VERIFIE': {'videos': V['genere_le'], 'infox': X['genere_le'], 'conseils': C['genere_le']}, 'ENTREE': ENTREE,
+api = {'VERIFIE': {'videos': V['genere_le'], 'infox': X['genere_le'], 'conseils': C['genere_le']},
        'VIDEOS': videos, 'CHAINES': chaines, 'INFOX': infox, 'CONSEILS': conseils}
 relu = ('// Relu le ' + REL['le'] + ' (outils/culture/relecture-gardien.json) : %d affirmations retirées de la banque, %d textes reformulés.\n'
         % (len(RETIREES), len(REL['infox']) + len(REL['conseils']))) if REL.get('le') else ''

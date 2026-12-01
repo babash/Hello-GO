@@ -63,8 +63,43 @@ ok(fs.readFileSync(path.join(__dirname, '..', 'js', 'culture.js'), 'utf8') === a
 // ---------- 2. Les vidéos conseillées ----------
 // Sans réponse : 3 vidéos d'entrée, variées, et l'invitation à « Mes goûts ».
 const e0 = A.videosPour(neuf());
-ok(e0.length === 3 && e0.every((x) => C.ENTREE.includes(x.video.id) && /Mes goûts/.test(x.pourquoi)), 'sans réponse : 3 vidéos d’entrée');
+ok(e0.length === 3 && e0.every((x) => /Mes goûts/.test(x.pourquoi)), 'sans réponse : 3 vidéos d’entrée');
 ok(new Set(e0.map((x) => x.video.chaine)).size === 3 && new Set(e0.map((x) => x.video.interets[0])).size === 3, 'vidéos d’entrée variées');
+ok(C.ENTREE === undefined, 'plus de liste fixe de vidéos d’entrée (1.7.1)');
+// Les vidéos d'entrée (1.7.1, « toutes les vidéos en random ») : tout le catalogue, dans un ordre tiré pour le jour et l'élève.
+{
+  const eleve = (prenom, premier) => { const d = neuf(); d.profil.prenom = prenom; d.visites = { [premier]: 1, '2026-12-01': 1 }; return d; };
+  const jours = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10));
+  const d = eleve('Inès B.', '2026-11-20'), J = '2026-12-01', N = C.VIDEOS.length;
+  // Stable dans la journée : mêmes vidéos à chaque appel (rechargement), pour l'accueil, « Une autre » et la prochaine étape.
+  ok(JSON.stringify(A.videosPour(d, 3, 0, J).map((x) => x.video.id)) === JSON.stringify(A.videosPour(d, 3, 0, J).map((x) => x.video.id)), 'vidéos d’entrée : les mêmes toute la journée');
+  ok([0, 1, 5, 17].every((k) => A.videosPour(d, 1, k, J)[0].video.id === A.videosPour(JSON.parse(JSON.stringify(d)), 1, k, J)[0].video.id), '« Une autre » : la même suite toute la journée (et sur un autre appareil, avec le même dossier)');
+  // « Une autre » parcourt tout le catalogue dans la journée, chaque vidéo une fois.
+  const suite = Array.from({ length: N }, (_, k) => A.videosPour(d, 1, k, J)[0].video.id);
+  ok(new Set(suite).size === N && C.VIDEOS.every((v) => suite.includes(v.id)), 'vidéos d’entrée : « Une autre » parcourt les ' + N + ' vidéos du catalogue (enseignant·e, V2F, compléments)');
+  // Le tirage couvre tout le catalogue : sur 60 jours et quelques élèves, chaque vidéo est un jour la vidéo de l'accueil.
+  const premieres = new Set();
+  ['Inès B.', 'Moussa K.', 'Zoé L.', 'Anli M.', 'Léa P.'].forEach((p) => jours.forEach((j) => premieres.add(A.videosPour(eleve(p, '2026-11-20'), 1, 0, j)[0].video.id)));
+  ok(premieres.size === N, 'vidéos d’entrée : chaque vidéo du catalogue est un jour la vidéo de l’accueil (' + premieres.size + ' sur ' + N + ')');
+  // Différent d'un jour à l'autre et d'un·e élève à l'autre.
+  const parJour = jours.map((j) => A.videosPour(d, 1, 0, j)[0].video.id);
+  ok(parJour.filter((x, i) => i && x !== parJour[i - 1]).length >= 50, 'vidéos d’entrée : la vidéo de l’accueil change d’un jour à l’autre');
+  const eleves = Array.from({ length: 30 }, (_, i) => A.videosPour(eleve('Élève ' + i, '2026-11-' + (10 + (i % 18))), 1, 0, J)[0].video.id);
+  ok(new Set(eleves).size >= 15, 'vidéos d’entrée : d’un·e élève à l’autre, des vidéos différentes le même jour (' + new Set(eleves).size + ' sur 30)');
+  ok(new Set(['Ana', 'Ben', 'Chaya', 'Dayane', 'Elyas', 'Fatima', 'Gaël', 'Hakim'].map((p) => A.videosPour(eleve(p, '2026-11-20'), 1, 0, J)[0].video.id)).size >= 5, 'même premier jour, prénoms différents : vidéos différentes');
+  // Jamais une vidéo vue ou « Pas pour moi », quel que soit le jour ou le rang ; une vue revient seulement en fin de liste.
+  const e = eleve('Inès B.', '2026-11-20'); A.cultureDe(e);
+  const vues = C.VIDEOS.filter((_, i) => i % 3 === 0).map((v) => v.id), refus = C.VIDEOS.filter((_, i) => i % 7 === 1).map((v) => v.id);
+  vues.forEach((k) => { e.culture.videos[k] = { vue: '2026-11-25', retiens: '', intrigue: '' }; });
+  refus.forEach((k) => { e.culture.videos[k] = { avis: -1 }; });
+  ok(jours.every((j) => [0, 1, 2, 7, 20].every((k) => A.videosPour(e, 3, k, j).every((x) => !vues.includes(x.video.id) && !refus.includes(x.video.id)))), 'vidéos d’entrée : jamais une vidéo vue ou « Pas pour moi »');
+  const reste = C.VIDEOS.length - new Set(vues.concat(refus)).size;
+  const s2 = Array.from({ length: reste }, (_, k) => A.videosPour(e, 1, k, J)[0].video.id);
+  ok(new Set(s2).size === reste, 'vidéos d’entrée : « Une autre » parcourt toutes les vidéos ni vues ni écartées (' + reste + ')');
+  // Après « Mes goûts », rien ne change : les vidéos selon les goûts, quel que soit le jour.
+  const g = eleve('Inès B.', '2026-11-20'); g.quiz.reponses.gouts = ['jv'];
+  ok(JSON.stringify(A.videosPour(g, 3, 0, '2026-12-01').map((x) => x.video.id)) === JSON.stringify(A.videosPour(g, 3, 0, '2027-03-15').map((x) => x.video.id)), 'après « Mes goûts » : le jour ne change rien');
+}
 // Chaque réponse du questionnaire mène à au moins 3 vidéos, avec des « pourquoi » justes.
 let reponses = 0;
 D.QUIZ.forEach((q) => {

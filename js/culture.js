@@ -10,14 +10,6 @@
   "infox": "2026-11-17",
   "conseils": "2026-11-17"
  },
- "ENTREE": [
-  "histoire-info-condense",
-  "craquer-wordle",
-  "chatgpt-baratin",
-  "fake-news-coupables",
-  "youtube-money",
-  "terres-rares"
- ],
  "VIDEOS": [
   {
    "id": "histoire-info-condense",
