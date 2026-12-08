@@ -1089,7 +1089,7 @@
    "nom": "ARTE",
    "plateforme": "YouTube",
    "url": "https://www.youtube.com/@arte",
-   "phrase": "La chaîne où Arte publie la série « Le code a changé » de Xavier de La Porte : le numérique dans notre vie de tous les jours, raconté par celles et ceux qui le vivent et par des chercheur·e·s.",
+   "phrase": "La chaîne où Arte publie la série « Le code a changé » de Xavier de La Porte et Dimitri Kourtchine : le numérique dans notre vie de tous les jours, raconté par celles et ceux qui le vivent et par des chercheur·e·s.",
    "nouvelle": false
   },
   {

@@ -927,7 +927,7 @@
     return `<div class="apres-video"><p class="fait-texte">Regardée${/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s.vue) ? ' le ' + e(dateLongue(s.vue)) : ''}</p>
       <label>Ce que j’en retiens ${zoneTexte('cv.' + v.id + '.retiens', s.retiens, 'maxlength="400" placeholder="Une ou deux lignes, avec tes mots"')}</label>
       <label>Ce qui m’a intrigué·e ${zoneTexte('cv.' + v.id + '.intrigue', s.intrigue, 'maxlength="400" placeholder="Une question, un détail, une surprise"')}</label>
-      <p class="note">Une question qu’elle peut ouvrir : « ${typo(v.question)} »</p>
+      <p class="note">${typo('Une question qu’elle peut ouvrir : « ' + v.question + ' »')}</p>
       <p class="boutons">${piste ? '<span class="fait-texte">Dans tes pistes</span>' : `<button data-a="video-piste" data-v="${e(v.id)}">En faire une piste</button>`}
         ${source ? '<span class="fait-texte">Dans tes sources</span>' : `<button data-a="video-source" data-v="${e(v.id)}">Ajouter à mes sources</button>`}</p></div>`;
   }
@@ -937,7 +937,7 @@
     const tete = [e(v.chaine), v.origine === 'enseignant' ? 'conseillée par ton enseignant·e' : 'en complément', v.langue !== 'fr' ? '<b>en anglais</b>' : ''].filter(Boolean).join(' · ');
     return `<${t} class="carte video" id="video-${e(v.id)}"><p class="sur-titre">${picto('video')} ${tete}</p>
       <p class="gros">${lienExterne(v.url, e(v.titre))} <span class="note">(${e(v.plateforme)}, dans un nouvel onglet)</span></p>
-      <p>${typo(v.accroche)}</p>${x.pourquoi ? `<p class="note pourquoi-video">${e(x.pourquoi)}</p>` : ''}
+      <p>${typo(v.accroche)}</p>${x.pourquoi ? `<p class="note pourquoi-video">${typo(x.pourquoi)}</p>` : ''}
       ${s.vue ? apresVideo(v, s) : `<p class="boutons"><span>Tu l’as regardée ?</span> <button data-a="video-vue" data-v="${e(v.id)}">Oui, je l’ai regardée</button>
         ${s.avis === -1 ? `<button class="discret" data-a="video-oui" data-v="${e(v.id)}">Remettre dans mes suggestions</button>` : `<button class="discret" data-a="video-non" data-v="${e(v.id)}">Pas pour moi</button>`}</p>`}</${t}>`;
   }
@@ -963,7 +963,7 @@
     <p class="note">${pluriel(l.length, 'vidéo')}${filtreVideos ? ' sur ce thème' : ''}.</p>
     <ul class="liste">${l.map((v) => carteVideo({ video: v, pourquoi: pourquoi[v.id] || '' })).join('')}</ul>
     <section class="carte" id="chaines"><h2>Chaînes à découvrir</h2><p class="note">Pour continuer après les vidéos : des chaînes et un site sérieux, en français.</p>
-      <ul class="simples chaines">${C.CHAINES.map((c) => `<li><div><p><b>${lienExterne(c.url, e(c.nom))}</b> <span class="note">(${e(c.plateforme)})</span></p><p class="note">${e(c.phrase)}</p></div></li>`).join('')}</ul></section>
+      <ul class="simples chaines">${C.CHAINES.map((c) => `<li><div><p><b>${lienExterne(c.url, e(c.nom))}</b> <span class="note">(${e(c.plateforme)})</span></p><p class="note">${typo(c.phrase)}</p></div></li>`).join('')}</ul></section>
     <p class="note">Liens vérifiés le ${e(dateLongue(C.VERIFIE.videos))} (titre et chaîne de chaque vidéo).</p>`;
   };
 
