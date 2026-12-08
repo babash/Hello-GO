@@ -9,7 +9,7 @@
   // worker et les caches de Hello GO effacés, puis la page rechargée à une adresse neuve), puis on explique, avec les détails
   // techniques à recopier. Le dossier de l'élève (localStorage) n'est jamais touché. Le même message est écrit dans
   // index.html (HG_PANNE), pour le cas où ce fichier-ci ne peut pas s'exécuter : les deux textes vont ensemble.
-  const VERSION_APP = '1.7.2'; // la même que HG_VERSION (index.html), sw.js et les ?v= de index.html (tests/versions.test.js)
+  const VERSION_APP = '1.7.3'; // la même que HG_VERSION (index.html), sw.js et les ?v= de index.html (tests/versions.test.js)
   window.HG_VERSION_APP = VERSION_APP;
   const MODULES = [['HGDonnees', 'js/donnees.js'], ['HGDecouvertes', 'js/decouvertes.js'], ['HGCulture', 'js/culture.js'], ['HGAnalyse', 'js/coach.js'],
     ['HGRetours', 'js/retours.js'], ['HGExport', 'js/export.js'], ['HGEnLigne', 'js/en-ligne.js'], ['HGProf', 'js/prof.js']];

@@ -1,12 +1,12 @@
 // Hello GO : la culture (vidéos conseillées, chaînes à découvrir, « Info ou infox ? », conseils fondés sur des résultats
 // observés). Fichier fabriqué par outils/generer_culture.py à partir de outils/culture/*.json : ne pas le modifier à la main.
-// Vidéos vérifiées le 2026-12-01 (oEmbed de YouTube) ; faits et conseils : pages ouvertes le 2026-11-17.
+// Vidéos vérifiées le 2026-12-08 (oEmbed de YouTube) ; faits et conseils : pages ouvertes le 2026-11-17.
 // Relu le 2026-11-18 (outils/culture/relecture-gardien.json) : 3 affirmations retirées de la banque, 49 textes reformulés.
 // Textes CC BY-SA 4.0, Babash - NSI Tani Malandi, écrits avec l’aide de l’IA ; les titres des vidéos et des sources sont ceux de leurs auteur·e·s.
 (function (racine) {
   const api = {
  "VERIFIE": {
-  "videos": "2026-12-01",
+  "videos": "2026-12-08",
   "infox": "2026-11-17",
   "conseils": "2026-11-17"
  },
@@ -720,6 +720,100 @@
    "question": "Comment un moteur de recherche fait-il pour répondre si vite ?"
   },
   {
+   "id": "grand-mechant-bug",
+   "origine": "enseignant",
+   "titre": "Le grand méchant bug | Le code a changé | ARTE",
+   "chaine": "ARTE",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=bXiv4ueChpg",
+   "langue": "fr",
+   "accroche": "Une mise à jour ratée d'un seul logiciel, et des millions d'ordinateurs refusent de démarrer : comment un bug peut-il perturber des aéroports et des hôpitaux ?",
+   "interets": [
+    "societe",
+    "sciences"
+   ],
+   "notions": [
+    "prog",
+    "materiel",
+    "secu"
+   ],
+   "question": "Comment un seul bug peut-il paralyser une partie du monde, et comment s'en protéger ?"
+  },
+  {
+   "id": "waze-deroute",
+   "origine": "enseignant",
+   "titre": "Comment Waze nous déroute | Le code a changé | ARTE",
+   "chaine": "ARTE",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=Hl6LsVIjFaI",
+   "langue": "fr",
+   "accroche": "Ton application de navigation choisit ta route : et si elle envoyait tout le monde dans la même petite rue ?",
+   "interets": [
+    "transports",
+    "societe"
+   ],
+   "notions": [
+    "prog",
+    "donnees"
+   ],
+   "question": "Comment une application de navigation choisit-elle un itinéraire, et que change-t-elle pour une ville ?"
+  },
+  {
+   "id": "sous-oeil-algorithmes",
+   "origine": "enseignant",
+   "titre": "Sous l’œil des algorithmes | Le code a changé | ARTE",
+   "chaine": "ARTE",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=XswuPXIQsH0",
+   "langue": "fr",
+   "accroche": "Pendant les Jeux de Paris, des caméras ont été reliées à des logiciels qui analysent les images : jusqu'où laisser un algorithme surveiller ?",
+   "interets": [
+    "societe"
+   ],
+   "notions": [
+    "ia",
+    "donnees",
+    "secu"
+   ],
+   "question": "La vidéosurveillance algorithmique rend-elle l'espace public plus sûr, et à quel prix pour nos libertés ?"
+  },
+  {
+   "id": "archi-tech",
+   "origine": "enseignant",
+   "titre": "Archi-Tech ! | Le code a changé | ARTE",
+   "chaine": "ARTE",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=z8RB8ayX67A",
+   "langue": "fr",
+   "accroche": "Les nouveaux quartiers se ressemblent-ils tous ? Une partie de la réponse se cache peut-être dans les logiciels des architectes.",
+   "interets": [
+    "art",
+    "transports"
+   ],
+   "notions": [
+    "prog"
+   ],
+   "question": "Un logiciel peut-il influencer la forme de nos villes ?"
+  },
+  {
+   "id": "datas-melee",
+   "origine": "enseignant",
+   "titre": "Les datas dans la mêlée | Le code a changé | ARTE",
+   "chaine": "ARTE",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/watch?v=0sdPdkf-LYM",
+   "langue": "fr",
+   "accroche": "Chaque course, chaque passe, chaque match mis en chiffres : que changent les données dans le sport ?",
+   "interets": [
+    "sport",
+    "sciences"
+   ],
+   "notions": [
+    "donnees"
+   ],
+   "question": "Les données changent-elles la façon de jouer et de regarder le sport ?"
+  },
+  {
    "id": "parcoursup-mariage-stable",
    "origine": "proposee",
    "titre": "PARCOURSUP 👩🏽‍🎓🏫 et les algorithmes de mariage stable ❤️",
@@ -1007,6 +1101,13 @@
    "plateforme": "YouTube",
    "url": "https://www.youtube.com/@V2F",
    "phrase": "De l'informatique en français : on y recrée un ordinateur dans Minecraft, Internet ou Windows « de zéro ».",
+   "nouvelle": false
+  },
+  {
+   "nom": "ARTE",
+   "plateforme": "YouTube",
+   "url": "https://www.youtube.com/@arte",
+   "phrase": "La chaîne où Arte publie la série « Le code a changé » de Xavier de La Porte : le numérique dans notre vie de tous les jours, raconté par celles et ceux qui le vivent et par des chercheur·e·s.",
    "nouvelle": false
   },
   {

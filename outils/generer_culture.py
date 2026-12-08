@@ -7,8 +7,8 @@ accroche toujours vraie, un conseil qui n'exagère pas la portée d'une étude),
 Usage : python3 -I outils/generer_culture.py [dossier des trois fichiers]   (par défaut : outils/culture)
 
 Méthode de vérification (voir la note « La culture » du README) : chaque vidéo a été contrôlée le 17/11/2026 par l'oEmbed de
-YouTube (titre et chaîne), et de nouveau le 01/12/2026, à l'ajout de la chaîne V2F (T230 ; date dans « genere_le » de
-videos.json) ; chaque affirmation et chaque conseil reposent sur une page ouverte le 17/11/2026. Ce script ne
+YouTube (titre et chaîne), et de nouveau le 01/12/2026, à l'ajout de la chaîne V2F (T230), puis le 08/12/2026, à l'ajout de
+cinq épisodes de « Le code a changé » d'ARTE (T277 ; date dans « genere_le » de videos.json) ; chaque affirmation et chaque conseil reposent sur une page ouverte le 17/11/2026. Ce script ne
 change aucun lien, ni aucun texte en dehors de la relecture : il choisit les champs affichés, applique la relecture (il
 refuse une reformulation dont le texte d'origine a changé) et les décisions de l'enseignant (17/11, 10:48) :
 - une vidéo au statut « non_verifie » n'est pas reprise (Le Dessous des cartes ; Scilabus n'est pas dans la liste) ;
