@@ -741,7 +741,7 @@
   },
   {
    "id": "waze-deroute",
-   "origine": "proposee",
+   "origine": "enseignant",
    "titre": "Comment Waze nous déroute | Le code a changé | ARTE",
    "chaine": "ARTE",
    "plateforme": "YouTube",
@@ -760,7 +760,7 @@
   },
   {
    "id": "sous-oeil-algorithmes",
-   "origine": "proposee",
+   "origine": "enseignant",
    "titre": "Sous l’œil des algorithmes | Le code a changé | ARTE",
    "chaine": "ARTE",
    "plateforme": "YouTube",
