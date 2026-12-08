@@ -1,9 +1,9 @@
 {
   "genere_le": "2026-12-08",
-  "methode": "Chaque vidéo a été contrôlée par l'oEmbed de YouTube (titre et chaîne). Les contenus n'ont pas été visionnés : les accroches et les questions sont écrites à partir des titres. Les adresses des chaînes sont celles que renvoie oEmbed. Statuts : verifie ; verifie_titre_different ou verifie_chaine_differente (la vidéo existe, mais ne correspond pas exactement au libellé de l'enseignant) ; substitution ; non_verifie. Le 2026-12-01 (T230), à l'ajout de la chaîne V2F, toutes les vidéos vérifiées le 2026-11-17 ont été redemandées à l'oEmbed de YouTube : titres et chaînes inchangés. Le 2026-12-08 (T277), à l'ajout de cinq épisodes de la série « Le code a changé » d'ARTE, toutes les vidéos vérifiées ont de nouveau été redemandées à l'oEmbed de YouTube : titres et chaînes inchangés ; la durée des nouveaux épisodes (« duree », minutes:secondes) vient de vidIQ.",
+  "methode": "Chaque vidéo a été contrôlée par l'oEmbed de YouTube (titre et chaîne). Les contenus n'ont pas été visionnés : les accroches et les questions sont écrites à partir des titres. Les adresses des chaînes sont celles que renvoie oEmbed. Statuts : verifie ; verifie_titre_different ou verifie_chaine_differente (la vidéo existe, mais ne correspond pas exactement au libellé de l'enseignant) ; substitution ; non_verifie. Le 2026-12-01 (T230), à l'ajout de la chaîne V2F, toutes les vidéos vérifiées le 2026-11-17 ont été redemandées à l'oEmbed de YouTube : titres et chaînes inchangés. Le 2026-12-08 (T277), à l'ajout de quatre épisodes de la série « Le code a changé » d'ARTE (« Le grand méchant bug », recommandé par l'enseignant, et trois compléments), toutes les vidéos vérifiées ont de nouveau été redemandées à l'oEmbed de YouTube : titres et chaînes inchangés ; la durée des nouveaux épisodes (« duree », minutes:secondes) vient de vidIQ. « Les datas dans la mêlée » (0sdPdkf-LYM, vérifiée par oEmbed) n'est pas reprise : son sujet n'a pu être établi par aucune source (description YouTube illisible, aucune page de la série ne la décrit).",
   "compte": {
-    "enseignant": 44,
-    "proposees": 10
+    "enseignant": 40,
+    "proposees": 13
   },
   "videos": [
     {
@@ -949,7 +949,7 @@
     },
     {
       "id": "waze-deroute",
-      "origine": "enseignant",
+      "origine": "proposee",
       "titre": "Comment Waze nous déroute | Le code a changé | ARTE",
       "chaine": "ARTE",
       "plateforme": "YouTube",
@@ -969,12 +969,12 @@
         "donnees"
       ],
       "question": "Comment une application de navigation choisit-elle un itinéraire, et que change-t-elle pour une ville ?",
-      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 2, annoncée sur arte.tv et YouTube à partir du 21 octobre 2026 (ActuMédias Outre-Mer, 20/10/2026), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Sujet d'après Apple TV : des automobilistes détournés vers les rues d'une commune par les applications de navigation (avec le maire de Lieusaint et une géographe, d'après le CNC). Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre et ce résumé.",
+      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 2, annoncée sur arte.tv et YouTube à partir du 21 octobre 2026 (ActuMédias Outre-Mer, 20/10/2026), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Sujet d'après Apple TV : des automobilistes détournés vers les rues d'une commune par les applications de navigation (avec le maire de Lieusaint et une géographe, d'après le CNC). Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre et ce résumé. L'enseignant n'a recommandé que l'épisode sur les bugs : celui-ci est un complément (« en complément »), pas une vidéo conseillée par lui.",
       "pourquoi_elle_complete_la_liste": "« Les transports et la ville » n'avait qu'une vidéo. Ouvre une question d'algorithmique de terminale (graphes, plus courts chemins) avec un exemple que tout le jury connaît, et un débat sur l'effet des algorithmes sur la ville."
     },
     {
       "id": "sous-oeil-algorithmes",
-      "origine": "enseignant",
+      "origine": "proposee",
       "titre": "Sous l’œil des algorithmes | Le code a changé | ARTE",
       "chaine": "ARTE",
       "plateforme": "YouTube",
@@ -994,12 +994,12 @@
         "secu"
       ],
       "question": "La vidéosurveillance algorithmique rend-elle l'espace public plus sûr, et à quel prix pour nos libertés ?",
-      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 2, annoncée sur arte.tv et YouTube à partir du 21 octobre 2026 (ActuMédias Outre-Mer, 20/10/2026), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Sujet d'après Apple TV : les caméras de vidéosurveillance assistées par IA, testées lors des JO de Paris, leurs biais et leurs risques pour les libertés. Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre et ce résumé.",
+      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 2, annoncée sur arte.tv et YouTube à partir du 21 octobre 2026 (ActuMédias Outre-Mer, 20/10/2026), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Sujet d'après Apple TV : les caméras de vidéosurveillance assistées par IA, testées lors des JO de Paris, leurs biais et leurs risques pour les libertés. Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre et ce résumé. L'enseignant n'a recommandé que l'épisode sur les bugs : celui-ci est un complément (« en complément »), pas une vidéo conseillée par lui.",
       "pourquoi_elle_complete_la_liste": "La sécurité et la vie privée étaient les notions les moins dotées, et « Impact sociétal et éthique » le thème le moins doté au regard de ses sujets (état de la vidéothèque du 8/12/2026). Un cas français, daté et encadré par la loi, pour un exposé argumenté (pour et contre) plutôt qu'un exposé sur l'IA en général."
     },
     {
       "id": "archi-tech",
-      "origine": "enseignant",
+      "origine": "proposee",
       "titre": "Archi-Tech ! | Le code a changé | ARTE",
       "chaine": "ARTE",
       "plateforme": "YouTube",
@@ -1018,32 +1018,8 @@
         "prog"
       ],
       "question": "Un logiciel peut-il influencer la forme de nos villes ?",
-      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 2, annoncée sur arte.tv et YouTube à partir du 21 octobre 2026 (ActuMédias Outre-Mer, 20/10/2026), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Sujet d'après Apple TV : comment les logiciels de conception standardisent l'architecture des nouveaux quartiers. Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre et ce résumé.",
+      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 2, annoncée sur arte.tv et YouTube à partir du 21 octobre 2026 (ActuMédias Outre-Mer, 20/10/2026), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Sujet d'après Apple TV : comment les logiciels de conception standardisent l'architecture des nouveaux quartiers. Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre et ce résumé. L'enseignant n'a recommandé que l'épisode sur les bugs : celui-ci est un complément (« en complément »), pas une vidéo conseillée par lui.",
       "pourquoi_elle_complete_la_liste": "« L'art et la création » et « les transports et la ville » étaient peu dotés. Une question transversale rare (NSI et arts, ou NSI et géographie) : ce qu'un logiciel rend facile ou difficile à dessiner, donc l'influence des outils sur ce qu'on crée."
-    },
-    {
-      "id": "datas-melee",
-      "origine": "enseignant",
-      "titre": "Les datas dans la mêlée | Le code a changé | ARTE",
-      "chaine": "ARTE",
-      "plateforme": "YouTube",
-      "url": "https://www.youtube.com/watch?v=0sdPdkf-LYM",
-      "duree": "16:00",
-      "langue": "fr",
-      "verifie_le": "2026-12-08",
-      "verifie_comment": "oEmbed YouTube (titre et chaîne renvoyés par youtube.com/oembed)",
-      "statut": "verifie",
-      "accroche": "Chaque course, chaque passe, chaque match mis en chiffres : que changent les données dans le sport ?",
-      "interets": [
-        "sport",
-        "sciences"
-      ],
-      "notions": [
-        "donnees"
-      ],
-      "question": "Les données changent-elles la façon de jouer et de regarder le sport ?",
-      "note": "Série « Le code a changé » d'ARTE (Xavier de La Porte, réalisation Dimitri Kourtchine ; production ARTE France, La Générale de Production, SKP Productions), adaptée de son podcast de France Inter, saison 1 (à partir du 27 mai 2024), à la demande de l'enseignant (8/12/2026 : « il y a aussi la série Arte Le code a changé : trouve quelques vidéos pertinentes qui viennent enrichir la vidéothèque de manière utile (sujets peu dotés) ; celui sur les bugs est très bien »). Probablement l'épisode qu'Apple TV appelle « Jeux de données » (un data scientist qui calcule, analyse et prédit les performances des joueurs ; titre différent, rapprochement non vérifié). Adresse trouvée par une recherche web (page youtube.com du même titre), puis vérifiée par oEmbed ; durée lue sur vidIQ (la page YouTube n'a pas pu être lue). Contenu non visionné : accroche et question écrites d'après le titre.",
-      "pourquoi_elle_complete_la_liste": "« Le sport » n'avait qu'une vidéo. Un sujet qui parle à beaucoup d'élèves et mène aux données structurées et aux bases de données (statistiques de match, tables) : une entrée concrète vers « Données structurées » ou « Bases de données »."
     },
     {
       "id": "parcoursup-mariage-stable",

@@ -741,7 +741,7 @@
   },
   {
    "id": "waze-deroute",
-   "origine": "enseignant",
+   "origine": "proposee",
    "titre": "Comment Waze nous déroute | Le code a changé | ARTE",
    "chaine": "ARTE",
    "plateforme": "YouTube",
@@ -760,7 +760,7 @@
   },
   {
    "id": "sous-oeil-algorithmes",
-   "origine": "enseignant",
+   "origine": "proposee",
    "titre": "Sous l’œil des algorithmes | Le code a changé | ARTE",
    "chaine": "ARTE",
    "plateforme": "YouTube",
@@ -779,7 +779,7 @@
   },
   {
    "id": "archi-tech",
-   "origine": "enseignant",
+   "origine": "proposee",
    "titre": "Archi-Tech ! | Le code a changé | ARTE",
    "chaine": "ARTE",
    "plateforme": "YouTube",
@@ -794,24 +794,6 @@
     "prog"
    ],
    "question": "Un logiciel peut-il influencer la forme de nos villes ?"
-  },
-  {
-   "id": "datas-melee",
-   "origine": "enseignant",
-   "titre": "Les datas dans la mêlée | Le code a changé | ARTE",
-   "chaine": "ARTE",
-   "plateforme": "YouTube",
-   "url": "https://www.youtube.com/watch?v=0sdPdkf-LYM",
-   "langue": "fr",
-   "accroche": "Chaque course, chaque passe, chaque match mis en chiffres : que changent les données dans le sport ?",
-   "interets": [
-    "sport",
-    "sciences"
-   ],
-   "notions": [
-    "donnees"
-   ],
-   "question": "Les données changent-elles la façon de jouer et de regarder le sport ?"
   },
   {
    "id": "parcoursup-mariage-stable",
